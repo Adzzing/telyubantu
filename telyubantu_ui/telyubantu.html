@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TelyuBantu — Saling Bantu, Saling Tumbuh</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- AUTH VIEW -->
+  <div id="auth-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-rose-50 via-slate-50 to-amber-50">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden fade-in">
+      <div class="bg-gradient-to-r from-red-700 to-rose-600 px-6 py-7 text-white">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl font-extrabold">
+            T
+          </div>
+          <div>
+            <h1 class="text-2xl font-extrabold tracking-tight">TELYUBANTU</h1>
+            <p class="text-rose-100 text-sm">Saling Bantu, Saling Tumbuh</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-6">
+          <button type="button" id="tab-login" class="py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition">
+            Login
+          </button>
+          <button type="button" id="tab-register" class="py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
+            Daftar Akun
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-username" class="block text-sm font-medium text-slate-700 mb-1">Username</label>
+            <input id="login-username" type="text" required placeholder="Masukkan username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 text-sm" />
+          </div>
+          <div>
+            <label for="login-password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+            <input id="login-password" type="password" required placeholder="Masukkan password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl shadow-sm transition text-sm">
+            Masuk ke Dashboard
+          </button>
+
+          <div class="pt-3 border-t border-slate-100">
+            <p class="text-xs text-slate-500 mb-2">Coba cepat pakai akun demo:</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="demo-user-1" class="text-xs py-2 px-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-left transition">
+                <span class="block font-semibold text-slate-900">Raka Pratama</span>
+                <span class="text-slate-500">@raka / 1234</span>
+              </button>
+              <button type="button" id="demo-user-2" class="text-xs py-2 px-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-left transition">
+                <span class="block font-semibold text-slate-900">Nadia Putri</span>
+                <span class="text-slate-500">@nadia / 1234</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="space-y-3.5 hidden">
+          <div>
+            <label for="reg-nama" class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap</label>
+            <input id="reg-nama" type="text" required placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+          </div>
+          <div>
+            <label for="reg-nim" class="block text-sm font-medium text-slate-700 mb-1">NIM</label>
+            <input id="reg-nim" type="text" required placeholder="Contoh: 1301220001" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+          </div>
+          <div>
+            <label for="reg-username" class="block text-sm font-medium text-slate-700 mb-1">Username</label>
+            <input id="reg-username" type="text" required placeholder="Contoh: budi123" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+          </div>
+          <div>
+            <label for="reg-password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+            <input id="reg-password" type="password" required placeholder="Buat password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl shadow-sm transition text-sm">
+            Daftar Akun Baru
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP VIEW -->
+  <div id="app-view" class="hidden min-h-screen flex flex-col">
+    <!-- Top Navbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center font-extrabold text-lg">T</div>
+          <div>
+            <span class="font-extrabold text-slate-900 tracking-tight text-lg block leading-none">TELYUBANTU</span>
+            <span class="text-[11px] text-slate-500 hidden sm:block">Saling Bantu, Saling Tumbuh</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-3 bg-slate-100 px-3 py-1.5 rounded-xl text-xs">
+            <span class="font-semibold text-slate-800" id="header-nama">-</span>
+            <span class="text-slate-300">|</span>
+            <span class="text-amber-600 font-semibold" id="header-poin">0 Poin</span>
+            <span class="text-slate-300">|</span>
+            <span class="text-slate-700 font-medium" id="header-rating">0.0 ★</span>
+          </div>
+          <button type="button" id="btn-logout" class="px-3.5 py-2 text-xs sm:text-sm font-semibold text-red-600 hover:bg-red-50 rounded-xl border border-red-200 transition">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto pb-2 pt-1" aria-label="Menu Utama">
+        <button type="button" data-tab="explore" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-red-600 text-white">
+          Semua Bantuan
+        </button>
+        <button type="button" data-tab="create" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+          + Buat Permintaan
+        </button>
+        <button type="button" data-tab="my-tasks" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
+          Bantuan Diterima
+          <span id="badge-my-tasks" class="hidden px-1.5 py-0.5 text-[11px] rounded-full bg-amber-100 text-amber-800 font-bold">0</span>
+        </button>
+        <button type="button" data-tab="confirm" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
+          Konfirmasi &amp; Rating
+          <span id="badge-confirm" class="hidden px-1.5 py-0.5 text-[11px] rounded-full bg-red-100 text-red-700 font-bold">0</span>
+        </button>
+        <button type="button" data-tab="profile" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+          Profil &amp; Riwayat
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+      <!-- TAB 1: EXPLORE (Lihat, Cari, Filter, Terima Bantuan) -->
+      <section id="section-explore" class="space-y-5 fade-in">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3">
+          <div class="flex-1 relative">
+            <input id="search-input" type="text" placeholder="Cari judul atau deskripsi bantuan..." class="w-full pl-4 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto">
+            <select id="status-filter" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-red-500 font-medium">
+              <option value="Semua">Semua Status</option>
+              <option value="Menunggu">Menunggu</option>
+              <option value="Diterima">Diterima</option>
+              <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+            <button type="button" id="btn-reset-filter" class="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-sm font-medium text-slate-600 shrink-0 transition">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div id="explore-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TAB 2: CREATE REQUEST -->
+      <section id="section-create" class="hidden max-w-2xl mx-auto fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <h2 class="text-xl font-bold text-slate-900 mb-1">Buat Permintaan Bantuan</h2>
+          <p class="text-sm text-slate-500 mb-5">Isi detail bantuan yang kamu butuhkan agar teman kampus bisa membantu.</p>
+
+          <form id="create-request-form" class="space-y-4">
+            <div>
+              <label for="req-judul" class="block text-sm font-medium text-slate-700 mb-1">Judul Bantuan</label>
+              <input id="req-judul" type="text" required placeholder="Contoh: Titip beli makan siang di Kantin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="req-kategori" class="block text-sm font-medium text-slate-700 mb-1">Kategori</label>
+                <input id="req-kategori" type="text" required placeholder="Akademik / Titip Beli / Teknis" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+              </div>
+              <div>
+                <label for="req-lokasi" class="block text-sm font-medium text-slate-700 mb-1">Lokasi</label>
+                <input id="req-lokasi" type="text" required placeholder="Gedung TULT Lt. 4 / Asrama" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+              </div>
+            </div>
+
+            <div>
+              <label for="req-deskripsi" class="block text-sm font-medium text-slate-700 mb-1">Deskripsi</label>
+              <textarea id="req-deskripsi" rows="3" required placeholder="Jelaskan detail bantuan yang dibutuhkan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500"></textarea>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <span class="block text-sm font-medium text-slate-700">Jenis Bantuan</span>
+              <div class="flex gap-4">
+                <label class="flex items-center gap-2 cursor-pointer text-sm font-medium">
+                  <input type="radio" name="req-jenis" value="gratis" checked class="text-red-600 focus:ring-red-500" />
+                  Gratis (Sukarela)
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer text-sm font-medium">
+                  <input type="radio" name="req-jenis" value="berbayar" class="text-red-600 focus:ring-red-500" />
+                  Berbayar (Ada Fee)
+                </label>
+              </div>
+              <div id="fee-wrapper" class="hidden pt-1">
+                <label for="req-fee" class="block text-xs font-medium text-slate-600 mb-1">Nominal Fee (Rp)</label>
+                <input id="req-fee" type="number" min="1000" step="500" placeholder="Contoh: 15000" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 bg-white" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl shadow-sm transition text-sm">
+              Kirim Permintaan Bantuan
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: MY TASKS (Tandai Bantuan Selesai) -->
+      <section id="section-my-tasks" class="hidden space-y-4 fade-in">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Bantuan yang Sedang Kamu Kerjakan</h2>
+          <p class="text-sm text-slate-500">Tandai selesai setelah bantuan diberikan agar peminta bisa melakukan konfirmasi.</p>
+        </div>
+        <div id="my-tasks-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TAB 4: CONFIRM & RATING -->
+      <section id="section-confirm" class="hidden space-y-4 fade-in">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Konfirmasi &amp; Beri Rating</h2>
+          <p class="text-sm text-slate-500">Bantuan yang sudah ditandai selesai oleh pembantu menunggu konfirmasimu.</p>
+        </div>
+        <div id="confirm-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TAB 5: PROFILE & HISTORY -->
+      <section id="section-profile" class="hidden space-y-6 fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div id="prof-avatar" class="w-16 h-16 rounded-2xl bg-red-100 text-red-700 font-extrabold text-2xl flex items-center justify-center shrink-0">U</div>
+              <div>
+                <h2 id="prof-nama" class="text-xl font-bold text-slate-900">-</h2>
+                <p class="text-sm text-slate-500">NIM: <span id="prof-nim">-</span> • <span id="prof-username">@-</span></p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <div class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-center">
+                <span class="block text-xs text-amber-700 font-medium">Poin Apresiasi</span>
+                <span id="prof-poin" class="text-lg font-extrabold text-amber-900">0</span>
+              </div>
+              <div class="px-4 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-center">
+                <span class="block text-xs text-rose-700 font-medium">Rating Rata-rata</span>
+                <span id="prof-rating" class="text-lg font-extrabold text-rose-900">0.0 / 5</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+            <button type="button" id="btn-export-json" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+              Download Backup JSON
+            </button>
+            <button type="button" id="btn-reset-demo" class="px-3.5 py-2 rounded-xl border border-red-200 hover:bg-red-50 text-xs font-semibold text-red-600 transition">
+              Reset Data Demo
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 mb-3">Riwayat Bantuan Saya</h3>
+          <div id="history-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CONFIRMATION & RATING MODAL -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+      <h3 class="text-lg font-bold text-slate-900 mb-1">Konfirmasi Bantuan Selesai</h3>
+      <p id="modal-req-title" class="text-sm text-slate-600 mb-4">-</p>
+
+      <form id="confirm-modal-form" class="space-y-4">
+        <div id="modal-payment-box" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+          <p class="text-xs font-semibold text-amber-900">Simulasi Pencatatan Pembayaran</p>
+          <p class="text-sm text-amber-800">Fee disepakati: <strong id="modal-fee-amount">Rp0</strong></p>
+          <label class="flex items-center gap-2 text-sm text-amber-900 font-medium cursor-pointer pt-1">
+            <input id="modal-payment-check" type="checkbox" class="rounded text-red-600 focus:ring-red-500" />
+            Pembayaran sudah dilakukan
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">Beri Rating Pembantu (1 - 5)</label>
+          <div id="star-picker" class="flex gap-2">
+            <button type="button" data-star="1" class="star-btn w-10 h-10 rounded-xl border border-slate-200 text-lg font-bold text-amber-400 bg-amber-50">★</button>
+            <button type="button" data-star="2" class="star-btn w-10 h-10 rounded-xl border border-slate-200 text-lg font-bold text-amber-400 bg-amber-50">★</button>
+            <button type="button" data-star="3" class="star-btn w-10 h-10 rounded-xl border border-slate-200 text-lg font-bold text-amber-400 bg-amber-50">★</button>
+            <button type="button" data-star="4" class="star-btn w-10 h-10 rounded-xl border border-slate-200 text-lg font-bold text-amber-400 bg-amber-50">★</button>
+            <button type="button" data-star="5" class="star-btn w-10 h-10 rounded-xl border border-slate-200 text-lg font-bold text-amber-400 bg-amber-50">★</button>
+          </div>
+          <p class="text-xs text-slate-500 mt-1.5">Dipilih: <span id="selected-rating-text" class="font-semibold text-slate-800">5 / 5</span></p>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" id="btn-close-modal" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-700 transition">
+            Batal
+          </button>
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition">
+            Selesaikan (+10 Poin)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_USERS = 'telyubantu_users_v1';
+    const STORAGE_REQUESTS = 'telyubantu_requests_v1';
+    const STORAGE_SESSION = 'telyubantu_session_v1';
+
+    const DEFAULT_USERS = [
+      { Id: 'U001', Nama: 'Raka Pratama', NIM: '1301220101', Username: 'raka', Password: '1234', Poin: 20, TotalRating: 9.5, JumlahRating: 2 },
+      { Id: 'U002', Nama: 'Nadia Putri', NIM: '1301220205', Username: 'nadia', Password: '1234', Poin: 10, TotalRating: 5.0, JumlahRating: 1 }
+    ];
+
+    const DEFAULT_REQUESTS = [
+      {
+        Id: 'B001',
+        PemintaId: 'U001',
+        PembantuId: '',
+        Judul: 'Titip Print Makalah di Kopma',
+        Deskripsi: 'Butuh print 12 halaman warna dan jilid mika sebelum jam 13.00.',
+        Kategori: 'Titip Beli',
+        Lokasi: 'Gedung TULT Lt. 5',
+        Berbayar: true,
+        Fee: 15000,
+        Status: 'Menunggu',
+        PembayaranSelesai: false
+      },
+      {
+        Id: 'B002',
+        PemintaId: 'U002',
+        PembantuId: '',
+        Judul: 'Bantu Jelasin Materi Pointer C++ / C#',
+        Deskripsi: 'Lagi persiapan praktikum, butuh diskusi 30 menit di perpustakaan.',
+        Kategori: 'Akademik',
+        Lokasi: 'Open Library Tel-U',
+        Berbayar: false,
+        Fee: 0,
+        Status: 'Menunggu',
+        PembayaranSelesai: false
+      },
+      {
+        Id: 'B003',
+        PemintaId: 'U001',
+        PembantuId: 'U002',
+        Judul: 'Pinjam Charger Type-C 65W',
+        Deskripsi: 'Laptop lowbat pas ngerjain tugas kelompok di GKU.',
+        Kategori: 'Teknis',
+        Lokasi: 'GKU Ruang 204',
+        Berbayar: false,
+        Fee: 0,
+        Status: 'Menunggu Konfirmasi',
+        PembayaranSelesai: false
+      }
+    ];
+
+    let users = [];
+    let requests = [];
+    let currentUserId = null;
+    let activeTab = 'explore';
+    let confirmingReqId = null;
+    let selectedRating = 5;
+
+    function loadData() {
+      try {
+        const uRaw = localStorage.getItem(STORAGE_USERS);
+        const rRaw = localStorage.getItem(STORAGE_REQUESTS);
+        const sRaw = localStorage.getItem(STORAGE_SESSION);
+        users = uRaw ? JSON.parse(uRaw) : JSON.parse(JSON.stringify(DEFAULT_USERS));
+        requests = rRaw ? JSON.parse(rRaw) : JSON.parse(JSON.stringify(DEFAULT_REQUESTS));
+        currentUserId = sRaw || null;
+        if (!uRaw || !rRaw) saveData();
+      } catch (e) {
+        users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+        requests = JSON.parse(JSON.stringify(DEFAULT_REQUESTS));
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+        localStorage.setItem(STORAGE_REQUESTS, JSON.stringify(requests));
+        if (currentUserId) localStorage.setItem(STORAGE_SESSION, currentUserId);
+        else localStorage.removeItem(STORAGE_SESSION);
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function getCurrentUser() {
+      return users.find(u => u.Id === currentUserId) || null;
+    }
+
+    function findUser(id) {
+      return users.find(u => u.Id === id) || null;
+    }
+
+    function getAvgRating(user) {
+      if (!user || !user.JumlahRating) return 0;
+      return user.TotalRating / user.JumlahRating;
+    }
+
+    function formatRupiah(num) {
+      return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-600 text-white'
+        : type === 'info'
+          ? 'bg-slate-800 text-white'
+          : 'bg-emerald-600 text-white';
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium fade-in ${colors}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 3200);
+    }
+
+    function statusBadge(status) {
+      const map = {
+        'Menunggu': 'bg-sky-100 text-sky-800',
+        'Diterima': 'bg-amber-100 text-amber-800',
+        'Menunggu Konfirmasi': 'bg-purple-100 text-purple-800',
+        'Selesai': 'bg-emerald-100 text-emerald-800'
+      };
+      return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold ${map[status] || 'bg-slate-100 text-slate-700'}">${escapeHtml(status)}</span>`;
+    }
+
+    function renderRequestCard(r, actionHtml = '') {
+      const peminta = findUser(r.PemintaId);
+      const pembantu = findUser(r.PembantuId);
+      const feeText = r.Berbayar ? formatRupiah(r.Fee) : 'Gratis';
+
+      return `
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between gap-4 hover:shadow-md transition">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-xs font-bold text-slate-400 tracking-wider">${escapeHtml(r.Id)} • ${escapeHtml(r.Kategori)}</span>
+              ${statusBadge(r.Status)}
+            </div>
+            <h3 class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(r.Judul)}</h3>
+            <p class="text-sm text-slate-600 line-clamp-3">${escapeHtml(r.Deskripsi)}</p>
+            <div class="pt-1 space-y-1 text-xs text-slate-500">
+              <p><strong class="text-slate-700">Lokasi:</strong> ${escapeHtml(r.Lokasi)}</p>
+              <p><strong class="text-slate-700">Peminta:</strong> ${escapeHtml(peminta ? peminta.Nama : '-')}</p>
+              ${pembantu ? `<p><strong class="text-slate-700">Pembantu:</strong> ${escapeHtml(pembantu.Nama)}</p>` : ''}
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="text-sm font-bold ${r.Berbayar ? 'text-amber-700' : 'text-emerald-700'}">${feeText}</span>
+            ${actionHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      const current = getCurrentUser();
+      const authView = document.getElementById('auth-view');
+      const appView = document.getElementById('app-view');
+
+      if (!current) {
+        authView.classList.remove('hidden');
+        appView.classList.add('hidden');
+        return;
+      }
+
+      authView.classList.add('hidden');
+      appView.classList.remove('hidden');
+
+      // Header & Profile
+      const avg = getAvgRating(current).toFixed(1);
+      document.getElementById('header-nama').textContent = current.Nama;
+      document.getElementById('header-poin').textContent = `${current.Poin} Poin`;
+      document.getElementById('header-rating').textContent = `${avg} ★`;
+
+      document.getElementById('prof-avatar').textContent = (current.Nama || 'U').charAt(0).toUpperCase();
+      document.getElementById('prof-nama').textContent = current.Nama;
+      document.getElementById('prof-nim').textContent = current.NIM;
+      document.getElementById('prof-username').textContent = '@' + current.Username;
+      document.getElementById('prof-poin').textContent = current.Poin;
+      document.getElementById('prof-rating').textContent = `${avg} / 5`;
+
+      // Badges
+      const myTasks = requests.filter(r => r.PembantuId === current.Id && r.Status === 'Diterima');
+      const needConfirm = requests.filter(r => r.PemintaId === current.Id && r.Status === 'Menunggu Konfirmasi');
+
+      const badgeMy = document.getElementById('badge-my-tasks');
+      badgeMy.textContent = myTasks.length;
+      badgeMy.classList.toggle('hidden', myTasks.length === 0);
+
+      const badgeConf = document.getElementById('badge-confirm');
+      badgeConf.textContent = needConfirm.length;
+      badgeConf.classList.toggle('hidden', needConfirm.length === 0);
+
+      // Explore List
+      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('status-filter').value;
+
+      const filtered = requests.filter(r => {
+        const matchKeyword = !keyword ||
+          r.Judul.toLowerCase().includes(keyword) ||
+          r.Deskripsi.toLowerCase().includes(keyword);
+        const matchStatus = statusFilter === 'Semua' || r.Status === statusFilter;
+        return matchKeyword && matchStatus;
+      });
+
+      const exploreEl = document.getElementById('explore-list');
+      if (filtered.length === 0) {
+        exploreEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">Belum ada permintaan bantuan yang cocok.</div>`;
+      } else {
+        exploreEl.innerHTML = filtered.map(r => {
+          let action = '';
+          if (r.Status === 'Menunggu' && r.PemintaId !== current.Id) {
+            action = `<button type="button" data-action="accept" data-id="${escapeHtml(r.Id)}" class="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition">Terima Bantuan</button>`;
+          } else if (r.PemintaId === current.Id && r.Status === 'Menunggu') {
+            action = `<span class="text-xs text-slate-400 font-medium">Permintaanmu</span>`;
+          }
+          return renderRequestCard(r, action);
+        }).join('');
+      }
+
+      // My Tasks List
+      const myTasksEl = document.getElementById('my-tasks-list');
+      if (myTasks.length === 0) {
+        myTasksEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">Tidak ada bantuan yang sedang kamu kerjakan.</div>`;
+      } else {
+        myTasksEl.innerHTML = myTasks.map(r => {
+          const action = `<button type="button" data-action="complete" data-id="${escapeHtml(r.Id)}" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition">Tandai Selesai</button>`;
+          return renderRequestCard(r, action);
+        }).join('');
+      }
+
+      // Confirm List
+      const confirmEl = document.getElementById('confirm-list');
+      if (needConfirm.length === 0) {
+        confirmEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">Belum ada bantuan yang menunggu konfirmasi.</div>`;
+      } else {
+        confirmEl.innerHTML = needConfirm.map(r => {
+          const action = `<button type="button" data-action="open-confirm" data-id="${escapeHtml(r.Id)}" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Konfirmasi &amp; Rating</button>`;
+          return renderRequestCard(r, action);
+        }).join('');
+      }
+
+      // History List
+      const history = requests.filter(r => r.PemintaId === current.Id || r.PembantuId === current.Id);
+      const historyEl = document.getElementById('history-list');
+      if (history.length === 0) {
+        historyEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">Belum ada riwayat bantuan.</div>`;
+      } else {
+        historyEl.innerHTML = history.map(r => {
+          const role = r.PemintaId === current.Id ? 'Sebagai Peminta' : 'Sebagai Pembantu';
+          return renderRequestCard(r, `<span class="text-xs font-medium text-slate-500">${role}</span>`);
+        }).join('');
+      }
+
+      // Active Tab visibility
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isCurrent = btn.dataset.tab === activeTab;
+        btn.classList.toggle('bg-red-600', isCurrent);
+        btn.classList.toggle('text-white', isCurrent);
+        btn.classList.toggle('text-slate-600', !isCurrent);
+        btn.classList.toggle('hover:bg-slate-100', !isCurrent);
+      });
+
+      ['explore', 'create', 'my-tasks', 'confirm', 'profile'].forEach(t => {
+        document.getElementById(`section-${t}`).classList.toggle('hidden', activeTab !== t);
+      });
+    }
+
+    function updateStarPicker() {
+      document.querySelectorAll('.star-btn').forEach(btn => {
+        const val = Number(btn.dataset.star);
+        const active = val <= selectedRating;
+        btn.classList.toggle('text-amber-400', active);
+        btn.classList.toggle('bg-amber-50', active);
+        btn.classList.toggle('text-slate-300', !active);
+        btn.classList.toggle('bg-white', !active);
+      });
+      document.getElementById('selected-rating-text').textContent = `${selectedRating} / 5`;
+    }
+
+    // Event Listeners
+    document.getElementById('tab-login').addEventListener('click', () => {
+      document.getElementById('login-form').classList.remove('hidden');
+      document.getElementById('register-form').classList.add('hidden');
+      document.getElementById('tab-login').classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+      document.getElementById('tab-login').classList.remove('text-slate-600');
+      document.getElementById('tab-register').classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+      document.getElementById('tab-register').classList.add('text-slate-600');
+    });
+
+    document.getElementById('tab-register').addEventListener('click', () => {
+      document.getElementById('register-form').classList.remove('hidden');
+      document.getElementById('login-form').classList.add('hidden');
+      document.getElementById('tab-register').classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+      document.getElementById('tab-register').classList.remove('text-slate-600');
+      document.getElementById('tab-login').classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+      document.getElementById('tab-login').classList.add('text-slate-600');
+    });
+
+    document.getElementById('demo-user-1').addEventListener('click', () => {
+      currentUserId = 'U001';
+      saveData();
+      showToast('Selamat datang, Raka Pratama!');
+      renderAll();
+    });
+
+    document.getElementById('demo-user-2').addEventListener('click', () => {
+      currentUserId = 'U002';
+      saveData();
+      showToast('Selamat datang, Nadia Putri!');
+      renderAll();
+    });
+
+    document.getElementById('login-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+      const user = users.find(u => u.Username === username && u.Password === password);
+      if (!user) {
+        showToast('Username atau password salah!', 'error');
+        return;
+      }
+      currentUserId = user.Id;
+      saveData();
+      e.target.reset();
+      showToast(`Selamat datang, ${user.Nama}!`);
+      renderAll();
+    });
+
+    document.getElementById('register-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const nama = document.getElementById('reg-nama').value.trim();
+      const nim = document.getElementById('reg-nim').value.trim();
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value.trim();
+
+      if (!nama || !nim || !username || !password) {
+        showToast('Semua data wajib diisi!', 'error');
+        return;
+      }
+
+      if (users.some(u => u.NIM === nim || u.Username === username)) {
+        showToast('NIM atau username sudah digunakan!', 'error');
+        return;
+      }
+
+      const newUser = {
+        Id: 'U' + String(users.length + 1).padStart(3, '0'),
+        Nama: nama,
+        NIM: nim,
+        Username: username,
+        Password: password,
+        Poin: 0,
+        TotalRating: 0,
+        JumlahRating: 0
+      };
+
+      users.push(newUser);
+      currentUserId = newUser.Id;
+      saveData();
+      e.target.reset();
+      showToast('Registrasi berhasil! Selamat datang.');
+      renderAll();
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      currentUserId = null;
+      activeTab = 'explore';
+      saveData();
+      renderAll();
+    });
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        renderAll();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', renderAll);
+    document.getElementById('status-filter').addEventListener('change', renderAll);
+    document.getElementById('btn-reset-filter').addEventListener('click', () => {
+      document.getElementById('search-input').value = '';
+      document.getElementById('status-filter').value = 'Semua';
+      renderAll();
+    });
+
+    document.querySelectorAll('input[name="req-jenis"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        const isPaid = document.querySelector('input[name="req-jenis"]:checked').value === 'berbayar';
+        document.getElementById('fee-wrapper').classList.toggle('hidden', !isPaid);
+      });
+    });
+
+    document.getElementById('create-request-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const current = getCurrentUser();
+      if (!current) return;
+
+      const judul = document.getElementById('req-judul').value.trim();
+      const kategori = document.getElementById('req-kategori').value.trim();
+      const lokasi = document.getElementById('req-lokasi').value.trim();
+      const deskripsi = document.getElementById('req-deskripsi').value.trim();
+      const berbayar = document.querySelector('input[name="req-jenis"]:checked').value === 'berbayar';
+      const fee = berbayar ? Number(document.getElementById('req-fee').value) : 0;
+
+      if (!judul || !kategori || !lokasi || !deskripsi) {
+        showToast('Semua data wajib diisi!', 'error');
+        return;
+      }
+
+      if (berbayar && (!fee || fee <= 0)) {
+        showToast('Nominal fee tidak valid!', 'error');
+        return;
+      }
+
+      const newReq = {
+        Id: 'B' + String(requests.length + 1).padStart(3, '0'),
+        PemintaId: current.Id,
+        PembantuId: '',
+        Judul: judul,
+        Deskripsi: deskripsi,
+        Kategori: kategori,
+        Lokasi: lokasi,
+        Berbayar: berbayar,
+        Fee: fee,
+        Status: 'Menunggu',
+        PembayaranSelesai: false
+      };
+
+      requests.unshift(newReq);
+      saveData();
+      e.target.reset();
+      document.getElementById('fee-wrapper').classList.add('hidden');
+      activeTab = 'explore';
+      showToast('Permintaan bantuan berhasil dibuat!');
+      renderAll();
+    });
+
+    // Event delegation for card actions
+    document.querySelector('main').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const current = getCurrentUser();
+      if (!current) return;
+
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      const req = requests.find(r => r.Id === id);
+      if (!req) return;
+
+      if (action === 'accept') {
+        if (req.PemintaId === current.Id || req.Status !== 'Menunggu') return;
+        req.PembantuId = current.Id;
+        req.Status = 'Diterima';
+        saveData();
+        showToast('Berhasil menerima permintaan bantuan!');
+        renderAll();
+      } else if (action === 'complete') {
+        if (req.PembantuId !== current.Id || req.Status !== 'Diterima') return;
+        req.Status = 'Menunggu Konfirmasi';
+        saveData();
+        showToast('Bantuan menunggu konfirmasi peminta.', 'info');
+        renderAll();
+      } else if (action === 'open-confirm') {
+        confirmingReqId = req.Id;
+        selectedRating = 5;
+        updateStarPicker();
+        document.getElementById('modal-req-title').textContent = `${req.Id} — ${req.Judul}`;
+        const payBox = document.getElementById('modal-payment-box');
+        const payCheck = document.getElementById('modal-payment-check');
+        if (req.Berbayar && !req.PembayaranSelesai) {
+          payBox.classList.remove('hidden');
+          document.getElementById('modal-fee-amount').textContent = formatRupiah(req.Fee);
+          payCheck.checked = false;
+        } else {
+          payBox.classList.add('hidden');
+          payCheck.checked = true;
+        }
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      }
+    });
+
+    document.querySelectorAll('.star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedRating = Number(btn.dataset.star);
+        updateStarPicker();
+      });
+    });
+
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmingReqId = null;
+    });
+
+    document.getElementById('confirm-modal-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const current = getCurrentUser();
+      const req = requests.find(r => r.Id === confirmingReqId);
+      if (!current || !req) return;
+
+      if (req.Berbayar && !req.PembayaranSelesai) {
+        const paid = document.getElementById('modal-payment-check').checked;
+        if (!paid) {
+          showToast('Konfirmasi pembayaran harus dicentang terlebih dahulu.', 'error');
+          return;
+        }
+        req.PembayaranSelesai = true;
+      }
+
+      const pembantu = findUser(req.PembantuId);
+      if (!pembantu) {
+        showToast('Data pembantu tidak ditemukan!', 'error');
+        return;
+      }
+
+      pembantu.TotalRating += selectedRating;
+      pembantu.JumlahRating += 1;
+      pembantu.Poin += 10;
+      req.Status = 'Selesai';
+
+      saveData();
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmingReqId = null;
+      showToast('Bantuan selesai! Pembantu mendapat 10 poin apresiasi.');
+      renderAll();
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const payload = JSON.stringify({ users, requests }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'telyubantu_data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data JSON berhasil diunduh.');
+    });
+
+    document.getElementById('btn-reset-demo').addEventListener('click', () => {
+      users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+      requests = JSON.parse(JSON.stringify(DEFAULT_REQUESTS));
+      currentUserId = 'U001';
+      saveData();
+      showToast('Data demo berhasil direset.', 'info');
+      renderAll();
+    });
+
+    loadData();
+    renderAll();
+  </script>
+</body>
+</html>
